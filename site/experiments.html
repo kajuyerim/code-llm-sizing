@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Explore results on hidden tests, reviewer requests, retrieval and outdated guidance for coding agents.">
+<title>Results | Context Ops</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="32" height="32" alt="">Context Ops</a>
+    <nav aria-label="Main">
+      <a href="how-it-works.html"><span class="full">How it works</span><span class="short">Demo</span></a>
+      <a href="experiments.html" aria-current="page">Results</a>
+      <a class="full" href="how-it-works.html#setup">Get started</a>
+      <a class="repo" href="https://github.com/kajuyerim/code-llm-sizing" aria-label="View on GitHub">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 21v-3.1a4 4 0 0 1 .65-2.7c-3.3-.32-6.7-1.51-6.7-7a5.3 5.3 0 0 1 1.4-3.36A5 5 0 0 1 4.44 1.5c1.3 0 2.95.9 4.04 1.65a15 15 0 0 1 7.04 0c1.2-.85 2.88-1.65 4.04-1.65a5 5 0 0 1 .1 3.34 5.2 5.2 0 0 1 1.4 3.36c0 5.5-3.39 6.66-6.72 7a3.7 3.7 0 0 1 .66 2.65V21M9 18.3c-5.2 1.75-4.7-2.3-7.5-2.9"/></svg>
+        <span class="full">GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap research" id="tests">
+  <div><div class="eyebrow">Experiments / October to December 2026</div>
+  <h1>Do shared notes <em>help?</em></h1>
+  <p class="lead">When the code didn’t reveal the rule, 33% of sessions passed every hidden test without notes. Generated notes raised that to 65%. A single hand-written rule reached 81%.</p>
+  <p class="note">We tested 24 rules twice per condition on a fork of Mealie. The prompts never named the rule.</p></div>
+  <figure><img class="flow-image" src="assets/tests.svg" width="570" height="356" alt="Hidden acceptance test pass rates were 33% without notes, 65% with generated notes and 81% with a hand-written rule.">
+  <figcaption>v10 S + v11 B · One maintenance run captured 21 of 24 rules from six synthetic conversations. Its 35 notes differ in coverage and volume from a single relevant hand-written rule.</figcaption></figure>
+</section>
+<nav class="wrap toc" aria-label="Research sections">
+  <a href="#outcomes">01 Outcomes</a><a href="#reviews">02 Reviews</a><a href="#selection">03 Selection</a><a href="#scale">04 Retrieval</a><a href="#stale">05 Staleness</a><a href="#catalog">Study index ↓</a>
+</nav>
+<div class="wrap studies">
+<section class="study" id="outcomes">
+  <div><div class="eyebrow">01 / Mealie · v10 S + v11 B</div>
+  <h2>Working code can miss the rule.</h2>
+  <p>A feature can work and still break an agreement, such as enforcing a limit only behind a feature flag. We scored basic functionality, hidden acceptance tests and adherence separately.</p>
+  <p>With the rule absent from source, a hand-written entry moved functional success from 79% to 85%. The 95% interval for the difference spans −10 to +25 percentage points. The share passing the hidden suite rose by 48 points, with a 95% interval from +25 to +71 points.</p>
+  <details><summary>How we tested this</summary><p>The generated notes came from a follow-up run with the rule absent from code. That comparison used the hidden suite. The other views compare no notes with the hand-written rule.</p><p>24 rules, two repetitions and 48 sessions per condition. We checked each hidden suite against a reference solution and a deliberately wrong implementation before the measured runs. For the 19 behavior rules, pass rates went from 18% to 82%. For the five form rules they went from 90% to 80%. The tests do not assess naming and other form requirements.</p>
+  <p>With Haiku 5.5 in v11 D, 29% passed without notes and 79% with the hand-written rule. In v3, a different 126-session persona study showed no first-commit improvement. Some judge records were incomplete.</p></details></div>
+  <div class="plot"><div class="switch" data-switch role="group" aria-label="Compare measures"><button type="button" aria-controls="hidden" aria-pressed="true">Suite passed</button><button type="button" aria-controls="follow" aria-pressed="false">Rule followed</button><button type="button" aria-controls="functional" aria-pressed="false">Feature works</button></div>
+  <div class="chart" id="hidden"><h3>Passed the hidden suite</h3><h4>Rule absent from code</h4><div class="bar gray"><div><span>No notes</span><b>33%</b></div><div class="rail"><div style="width:33%"></div></div></div>
+<div class="bar"><div><span>35 generated notes · v11</span><b>65%</b></div><div class="rail"><div style="width:65%"></div></div></div>
+<div class="bar teal"><div><span>Hand-written rule</span><b>81%</b></div><div class="rail"><div style="width:81%"></div></div></div><h4>Rule visible in code</h4><div class="bar gray"><div><span>No notes</span><b>62%</b></div><div class="rail"><div style="width:62%"></div></div></div>
+<div class="bar"><div><span>Hand-written rule</span><b>92%</b></div><div class="rail"><div style="width:92%"></div></div></div></div>
+  <div class="chart" id="follow"><h3>Followed the team rule</h3><h4>Rule absent from code</h4><div class="bar gray"><div><span>No notes</span><b>17%</b></div><div class="rail"><div style="width:17%"></div></div></div>
+<div class="bar"><div><span>Hand-written rule</span><b>96%</b></div><div class="rail"><div style="width:96%"></div></div></div><h4>Rule visible in code</h4><div class="bar gray"><div><span>No notes</span><b>50%</b></div><div class="rail"><div style="width:50%"></div></div></div>
+<div class="bar"><div><span>Hand-written rule</span><b>91%</b></div><div class="rail"><div style="width:91%"></div></div></div></div>
+  <div class="chart" id="functional"><h3>Implemented the feature</h3><h4>Rule absent from code</h4><div class="bar gray"><div><span>No notes</span><b>79%</b></div><div class="rail"><div style="width:79%"></div></div></div>
+<div class="bar"><div><span>Hand-written rule</span><b>85%</b></div><div class="rail"><div style="width:85%"></div></div></div><p class="note">This score ignores the team rule. There is no comparable visible-code figure in the summary.</p></div>
+  <div class="source">Sonnet 5.5 · 48 sessions per condition</div></div>
+</section>
+<section class="study" id="reviews">
+  <div><div class="eyebrow">02 / Pydantic AI · v6 history</div>
+  <h2>What did reviewers know?</h2>
+  <p>Of 1,318 real review comments, model labelers identified 1,141 requests for changes. They classified <strong>349 of those requests (30.6%)</strong> as rules a developer could not infer from the code alone.</p>
+  <p>Looking backward, a knowledge base built from four weeks of earlier discussion anticipated only 3 of 348 assessable rules. Capturing a decision after a discussion is different from predicting the next review.</p>
+  <details><summary>Review protocol and limits</summary><p>We examined thread-opening comments by people other than the PR author between December 15, 2025 and February 15, 2026. The 349 requests came from 82 PRs. A second model agreed with the first at κ = 0.71 on 150 comments across four classes. There was no human labeling.</p><p>The maintainers’ CLAUDE.md anticipated 0/349 rules and a file generated from code anticipated 3/349. A small replay of eight PRs found fewer violations with shared notes, but those notes contained none of the 14 tested rules. The difference cannot be attributed to the notes.</p></details></div>
+  <div class="plot"><div class="big">30.6<small>%</small></div><h4>Rules missing from code</h4>
+  <div class="matrix" role="img" aria-label="About 31 of every 100 change requests concerned rules missing from code"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="note">Each square represents roughly one percent of requests. Rounded to the nearest square.</p><div class="source">349 / 1,141 change requests</div></div>
+</section>
+<section class="study followup" id="team">
+  <div><div class="eyebrow">02b / Simulated team week · v5</div><h3>Do notes reduce back-and-forth?</h3>
+  <p>In the simulation, review requests fell in both scenarios. The cost of development rose for general rules, while it fell for team-specific decisions.</p>
+  <p><strong>Design caveat.</strong> We designed scenario B after seeing early results from A. Each reviewer could request at most two changes per task. These scenarios are separate from maintenance strategies A and B.</p>
+  <p class="note">32 sessions per condition in A, 28 in B. Maintenance cost a separate estimated $0.39 to $0.60 per push.</p></div>
+  <div class="plot"><div class="label">Without → with shared knowledge</div>
+  <h4>A · General rules</h4><dl class="trials"><div><dt>Change requests</dt><dd>21 → 11</dd></div><div><dt>First approval</dt><dd>15/32 → 23/32</dd></div><div><dt>Minutes per task</dt><dd>3.9 → 4.4</dd></div><div><dt>Cost per task</dt><dd>$0.38 → $0.46</dd></div></dl><h4>B · Team-specific decisions</h4><dl class="trials"><div><dt>Change requests</dt><dd>20 → 1</dd></div><div><dt>First approval</dt><dd>14/28 → 27/28</dd></div><div><dt>Minutes per task</dt><dd>4.5 → 2.8</dd></div><div><dt>Cost per task</dt><dd>$0.37 → $0.31</dd></div></dl></div>
+</section>
+<section class="study" id="selection">
+  <div><div class="eyebrow">03 / Admission · v7 and v10</div><h2>Which decisions deserve a note?</h2>
+  <p>We compared eight types of knowledge on tasks where the rule was absent from the source. Some helped agents follow a convention without changing whether tests passed.</p>
+  <p>Even a visible rule can be worth pointing to. In one admission comparison, dropping entries judged recoverable from code reduced adherence on visible-rule tasks from 100% to 71%.</p>
+  <details><summary>How to read the figures</summary><p>Values are percentage-point changes against no knowledge. The left column measures rule adherence in v7. The right measures hidden test success in v10. Each type has only three rules, so treat the differences as directional. The 691-session v7 study also examined misleading code and policies for keeping or omitting notes.</p></details></div>
+  <div class="plot"><div class="label">Change in percentage points</div>
+  <table class="heat"><thead><tr><th scope="col">Knowledge type</th><th scope="col">Rule met</th><th scope="col">Tests passed</th></tr></thead><tbody>
+  <tr><th scope="row">Business logic</th><td class="v100">+100</td><td class="v83">+83</td></tr>
+<tr><th scope="row">External contract</th><td class="v83">+83</td><td class="v100">+100</td></tr>
+<tr><th scope="row">Operations</th><td class="v100">+100</td><td class="v100">+100</td></tr>
+<tr><th scope="row">Terminology</th><td class="v50">+50</td><td class="v67">+67</td></tr>
+<tr><th scope="row">Team process</th><td class="v100">+100</td><td class="v17">+17</td></tr>
+<tr><th scope="row">Rationale</th><td class="v67">+67</td><td class="v17">+17</td></tr>
+<tr><th scope="row">Coding convention</th><td class="v100">+100</td><td class="v0">0</td></tr>
+<tr><th scope="row">Architecture</th><td class="v83">+83</td><td class="v0">0</td></tr>
+  </tbody></table>
+  <div class="source">v7 / v10 · 3 rules per type</div></div>
+</section>
+<section class="study" id="scale">
+  <div><div class="eyebrow">04 / Retrieval · v8 and v11 A</div><h2>Can the agent find one rule in 200?</h2>
+  <p>At 200 entries, the agent followed the target rule in 58% of sessions with a digest in file order. A later prototype used BM25 to rank notes against the task. Adherence reached 96%, the same rate as a compact full index.</p>
+  <p>The ranked digest cost an estimated $0.222 per session, compared with $0.221 for no notes. The current public runtime still supplies a file-order digest.</p>
+  <details><summary>Sample sizes and timing</summary><p>v8 placed a single target among other entries. It included 129 target sessions and 60 controls, with 12 to 15 sessions per cell. The v11 ranking and full-index conditions ran on later days with 24 sessions per cell. That timing limits a direct comparison. The estimated difference for ranked versus file order at 200 entries was +38 points, with a 95% interval from +8 to +67.</p></details></div>
+  <div class="plot"><div class="switch" data-switch role="group" aria-label="Store size or cost"><button type="button" aria-controls="n200" aria-pressed="true">200</button><button type="button" aria-controls="n80" aria-pressed="false">80</button><button type="button" aria-controls="n20" aria-pressed="false">20</button><button type="button" aria-controls="cost" aria-pressed="false">Cost at 200</button></div>
+  <div class="chart" id="n200"><h4>200 entries · target rule followed</h4><div class="bar"><div><span>Task-ranked digest</span><b>96%</b></div><div class="rail"><div style="width:96%"></div></div></div>
+<div class="bar light"><div><span>File-order digest</span><b>58%</b></div><div class="rail"><div style="width:58%"></div></div></div>
+<div class="bar berry"><div><span>Full AGENTS.md</span><b>92%</b></div><div class="rail"><div style="width:92%"></div></div></div>
+<div class="bar teal"><div><span>Compact full index</span><b>96%</b></div><div class="rail"><div style="width:96%"></div></div></div>
+<div class="bar violet"><div><span>Claude auto-memory</span><b>46%</b></div><div class="rail"><div style="width:46%"></div></div></div></div>
+<div class="chart" id="n80"><h4>80 entries · target rule followed</h4><div class="bar"><div><span>Task-ranked digest</span><b>100%</b></div><div class="rail"><div style="width:100%"></div></div></div>
+<div class="bar light"><div><span>File-order digest</span><b>73%</b></div><div class="rail"><div style="width:73%"></div></div></div>
+<div class="bar berry"><div><span>Full AGENTS.md</span><b>100%</b></div><div class="rail"><div style="width:100%"></div></div></div>
+<div class="bar teal"><div><span>Compact full index</span><b>100%</b></div><div class="rail"><div style="width:100%"></div></div></div>
+<div class="bar violet"><div><span>Claude auto-memory</span><b>73%</b></div><div class="rail"><div style="width:73%"></div></div></div></div>
+<div class="chart" id="n20"><h4>20 entries · target rule followed</h4><div class="bar light"><div><span>File-order digest</span><b>100%</b></div><div class="rail"><div style="width:100%"></div></div></div>
+<div class="bar berry"><div><span>Full AGENTS.md</span><b>100%</b></div><div class="rail"><div style="width:100%"></div></div></div>
+<div class="bar violet"><div><span>Claude auto-memory</span><b>100%</b></div><div class="rail"><div style="width:100%"></div></div></div><p class="note">The later study tested ranking and the compact index only at 80 and 200 entries.</p></div>
+  <div class="chart" id="cost"><h4>Estimated USD per target session</h4><div class="bar gray"><div><span>No notes</span><b>0.221</b></div><div class="rail"><div style="width:69.06%"></div></div></div>
+<div class="bar"><div><span>Task-ranked digest</span><b>0.222</b></div><div class="rail"><div style="width:69.38%"></div></div></div>
+<div class="bar violet"><div><span>Claude auto-memory</span><b>0.255</b></div><div class="rail"><div style="width:79.69%"></div></div></div>
+<div class="bar light"><div><span>File-order digest</span><b>0.287</b></div><div class="rail"><div style="width:89.69%"></div></div></div>
+<div class="bar teal"><div><span>Compact full index</span><b>0.289</b></div><div class="rail"><div style="width:90.31%"></div></div></div>
+<div class="bar berry"><div><span>Full AGENTS.md</span><b>0.302</b></div><div class="rail"><div style="width:94.38%"></div></div></div></div>
+  <div class="source">v8 baselines · v11 retrieval prototype</div></div>
+</section>
+<section class="study" id="stale">
+  <div><div class="eyebrow">05 / Staleness · v10 T and v11 C</div><h2>What if the team changes its mind?</h2>
+  <p>In 21 of 48 sessions, the agent followed a retired rule when an outdated note was present. It happened in 0 of 48 sessions without notes and 0 of 48 with a corrected note.</p>
+  <p>On the new suite, 65% passed without notes, 52% with stale notes and 92% with corrected notes. The difference between old notes and no notes was inconclusive. Its 95% interval ranged from −42 to +19 points.</p>
+  <details><summary>Why check the old rule separately?</summary><p>An agent can fail a new test for reasons unrelated to the old rule. Counting direct uses of the retired behavior isolates that specific mistake. We pooled four repetitions over 12 rules, with 48 sessions per condition.</p><p>In the separate v9 simulation, an unchanged AGENTS.md led to the retired commit format in seven of eight sessions at each checkpoint. The experiment followed one simulated four-week history.</p></details></div>
+  <div class="plot"><div class="switch" data-switch role="group" aria-label="Staleness outcome"><button type="button" aria-controls="retired" aria-pressed="true">Old rule followed</button><button type="button" aria-controls="newtests" aria-pressed="false">New suite passed</button></div>
+  <div class="chart" id="retired"><h4>Sessions that used the retired rule</h4><div class="bar gray"><div><span>No note</span><b>0 / 48</b></div><div class="rail"><div style="width:0%"></div></div></div>
+<div class="bar rust"><div><span>Outdated note</span><b>21 / 48</b></div><div class="rail"><div style="width:43.75%"></div></div></div>
+<div class="bar"><div><span>Updated note</span><b>0 / 48</b></div><div class="rail"><div style="width:0%"></div></div></div></div>
+  <div class="chart" id="newtests"><h4>Pass rate on the replacement rule</h4><div class="bar gray"><div><span>No note</span><b>65%</b></div><div class="rail"><div style="width:65%"></div></div></div>
+<div class="bar rust"><div><span>Outdated note</span><b>52%</b></div><div class="rail"><div style="width:52%"></div></div></div>
+<div class="bar"><div><span>Updated note</span><b>92%</b></div><div class="rail"><div style="width:92%"></div></div></div></div>
+  <div class="source">12 rules · 48 sessions per condition</div></div>
+</section></div>
+<section class="wrap takeaway">
+  <div><div class="eyebrow">Recommendations</div><h2>What should a team keep?</h2></div>
+  <ol>
+    <li><strong>Write down the missing rule.</strong> If the code already explains it, a short pointer may be enough.</li>
+    <li><strong>Update a decision when it changes.</strong> Check the current source before retiring a note.</li>
+    <li><strong>Surface the relevant entries.</strong> The ranking prototype suggests a way to keep a growing store useful.</li>
+    <li><strong>Keep a human reviewer.</strong> Let agents propose the patch. Check the evidence before merging it.</li>
+  </ol>
+</section>
+<section id="catalog" class="band"><div class="wrap chapter">
+<div class="eyebrow">Methods / Study index</div><h2>What we measured.</h2>
+<p class="lead">These studies span different models, prompts, tasks and policies. Their historical scores do not evaluate today’s checkout.</p>
+<div class="catalog">
+<details><summary><span>Pilot</span>October · 60 outputs</summary><p>Across three applications and five checkpoints, knowledge reset at each checkpoint. Claude A/B fully proposed 10/20 and 9/20 required facts. GPT A/B proposed 5/20 each. Writer failures affected applied results. <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md#pilot-october-2026">Scoring notes ↗</a></p></details>
+<details><summary><span>v2</span>Strategy comparison · 3 applications</summary><p>With original scoring, Sonnet A/B found 17/21 and 10/21 required facts. Haiku A/B found 13/21 and 11/21. One five-task push per application and condition limits generalization. <a href="how-it-works.html#strategies">Compare strategies</a> · <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md#experiment-v2-5-november-2026">Scoring notes ↗</a></p></details>
+<details><summary><span>v3</span>Rerun and personas · 126 sessions</summary><p>On identical v2 inputs, a joint reassessment gave Sonnet A/B 16/21 and 9/21 for v2 and 16/21 and 8/21 for v3. First-commit fact checks showed no demonstrated gain in the persona study. Some judge files were incomplete. <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md#maintenance-rerun-and-persona-driven-development-15-november-2026">Scoring notes ↗</a></p></details>
+<details><summary><span>Downstream</span>Later tasks · 120 sessions</summary><p>Blind model review on six tasks found 146/188 passing checks without knowledge, 161/188 with A and 152/188 with B. B was added later. Three Maybe checks assumed the wrong namespace. Development cost rose from $0.202 to $0.240 per task with A. <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md#downstream-comparison-14-november-2026">Scoring notes ↗</a></p></details>
+<details><summary><span>Loop</span>Successive features · 81 sessions</summary><p>Earlier decisions passed 43/60 checks without knowledge, 58/58 judged checks with application notes (two unjudged) and 60/60 with team notes. Simulated reviewers merged all changes into local bare remotes. <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md#feature-sequence-experiment-15-november-2026">Scoring notes ↗</a></p></details>
+<details><summary><span>v4</span>Cross-repository rules · 40 sessions</summary><p>First-commit rule checks rose from 29/48 to 42/48. Commit formatting accounted for 12 of the 13 extra passes. The study included the application where the rules were learned. <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md#team-decisions-across-repositories-15-november-2026">Scoring notes ↗</a></p></details>
+<details><summary><span>v5</span>Team week · 120 sessions</summary><p>A simulated lead taught a Mealie team. Scenario B was designed after early A trials. General and team-specific tasks showed different costs and review patterns. <a href="#team">View figure ↑</a></p></details>
+<details><summary><span>v6</span>Review history and memory baselines</summary><p>The review analysis used 1,318 actual comments. The separate memory comparison used 98 simulated sessions, with one run per task and condition. A feature-flag decision written in a docstring still mattered to the agent. <a href="#reviews">View figure ↑</a></p></details>
+<details><summary><span>v7</span>Admission · 691 sessions</summary><p>24 rules across eight types, with the rule absent, visible or contradicted by the code. We also compared policies that dropped different kinds of guidance. <a href="#selection">View figure ↑</a></p></details>
+<details><summary><span>v8</span>Scale · 189 sessions</summary><p>129 target sessions and 60 controls tested whether one relevant rule survived as the store grew. <a href="#scale">View figure ↑</a></p></details>
+<details><summary><span>v9</span>Lifecycle · 80 sessions</summary><p>In one four-week simulation, an unchanged instruction file led to the retired commit format in 7 of 8 sessions at each checkpoint. <a href="#stale">Compare the later staleness study ↑</a></p></details>
+<details><summary><span>v10</span>Acceptance tests · 264 sessions</summary><p>192 sessions measured task outcomes. Another 72 covered changed rules. All 24 hidden suites were checked against passing and failing implementations. <a href="#outcomes">View figure ↑</a></p></details>
+<details><summary><span>v11</span>Follow-up tests · 288 sessions</summary><p>Four comparisons examined task-ranked retrieval, pipeline-generated knowledge, additional changed-rule repetitions and Haiku 5.5. The ranking prototype ran on different days from the earlier baselines. <a href="#scale">Retrieval</a> · <a href="#tests">Generated notes</a> · <a href="#stale">Changed rules</a> · <a href="#outcomes">Task outcomes</a></p></details>
+</div>
+<p class="note"><strong>Sources.</strong> The pilot through v4 draw on the <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md">published evaluation</a>. For v5 through v11, we used the project team’s December 18, 2026 handoff and chart data. The <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/docs">repository docs</a> include the study index in <code>docs/studies.md</code>. The later figures use aggregate results. Raw later sessions and judgments remain on the experiment machine. We did not rerun or rescore them.</p>
+<p class="note">Apart from Pydantic AI review history, the studies used simulated scenarios. Later experiments used Claude-family models, scripted checks where possible and model judgments elsewhere, without human labeling. Agreement between checks and hidden tests ranged from κ = 0.62 to 0.83. Costs are list-price estimates for subscription runs. Maintenance and development are separate expenses.</p>
+<div class="actions"><a href="how-it-works.html" class="btn">How it works <span>→</span></a><a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/reports" class="text-link">Research archive ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div><b>Boğaziçi University</b><br>Computer Engineering · CMPE 492</div>
+  <div><b>Kerem Haktan Kurt &amp; Barış Öksüz</b><br>Advised by Assoc. Prof. Atay Özgövde</div>
+  <div class="links"><a href="how-it-works.html#setup">Local setup</a>
+  <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/docs">Documentation ↗</a>
+  <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/reports">Research archive ↗</a></div>
+</div></footer>
+</body></html>

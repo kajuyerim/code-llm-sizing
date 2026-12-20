@@ -1,0 +1,71 @@
+name: Presentation site
+
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'scripts/test-site.cjs'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested site from master to GitHub Pages
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Test phone, tablet and desktop layouts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the browser test runner
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.61.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Test the site under its project path
+        env:
+          SITE_SCREENSHOTS: ${{ runner.temp }}/site-screens
+        run: node --test scripts/test-site.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-screenshots
+          path: ${{ runner.temp }}/site-screens
+          retention-days: 7
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master'
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./site
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

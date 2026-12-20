@@ -1,12 +1,12 @@
 # Install, configure, and run Context Ops
 
-Keep this knowledge checkout separate from your application. You need Python 3.11+, Git, private authentication for your chosen maintenance backend, an existing application with committed development changes, and its local Claude Code sessions. Any coding agent can help with setup. To use Codex, install from the checkout containing this implementation and follow the [Codex CLI instructions](runtime/README.md#codex-cli).
+Keep this knowledge checkout separate from your application. You need Python 3.11+, Git, private authentication for your chosen maintenance backend, an existing application with committed development changes, and its local Claude Code sessions. Any coding agent can help with setup. For Codex authentication, follow the [Codex CLI instructions](runtime/README.md#codex-cli).
 
 For agent-guided setup, use the prompt in the [README](README.md#set-up-with-your-agent). The [setup skill](skills/setup-shared-knowledge/SKILL.md) is the authoritative agent procedure. The commands below are the equivalent manual path. The agent prepares configuration and invokes the runtime; it does not prefill learned knowledge.
 
 ## 1. Install in a clean environment
 
-For Codex, use the local checkout containing the backend. For a published version, clone the repository and record the implementation revision:
+Both backends ship in the same checkout. Clone the repository and record the implementation revision.
 
 ```sh
 git clone https://github.com/kajuyerim/code-llm-sizing.git
@@ -25,6 +25,8 @@ contextops --help
 ```
 
 Installation downloads packages but does not authenticate or call a model. Keep the full clone: roles, maintenance instructions, and runtime are used together.
+
+For a guided interface, run `./start-ui.sh` and follow the [local console guide](docs/web-console.md). The [presentation site](docs/README.md) works without installing the runtime.
 
 ## 2. Test without credentials
 

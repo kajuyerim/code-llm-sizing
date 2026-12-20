@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="See how Context Ops turns decisions from code and conversations into shared memory for coding agents. A Boğaziçi University senior project.">
+<title>Context Ops | Shared memory for coding agents</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/orbit.js" defer></script>
+<script src="assets/relay.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="32" height="32" alt="">Context Ops</a>
+    <nav aria-label="Main">
+      <a href="how-it-works.html"><span class="full">How it works</span><span class="short">Demo</span></a>
+      <a href="experiments.html">Results</a>
+      <a class="full" href="how-it-works.html#setup">Get started</a>
+      <a class="repo" href="https://github.com/kajuyerim/code-llm-sizing" aria-label="View on GitHub">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 21v-3.1a4 4 0 0 1 .65-2.7c-3.3-.32-6.7-1.51-6.7-7a5.3 5.3 0 0 1 1.4-3.36A5 5 0 0 1 4.44 1.5c1.3 0 2.95.9 4.04 1.65a15 15 0 0 1 7.04 0c1.2-.85 2.88-1.65 4.04-1.65a5 5 0 0 1 .1 3.34 5.2 5.2 0 0 1 1.4 3.36c0 5.5-3.39 6.66-6.72 7a3.7 3.7 0 0 1 .66 2.65V21M9 18.3c-5.2 1.75-4.7-2.3-7.5-2.9"/></svg>
+        <span class="full">GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <div class="intro">
+    <h1>Shared memory<br>for coding agents<span>.</span></h1>
+    <p>Context Ops turns decisions from developer chats and code changes into shared notes. Your team reviews them in Git. The next agent can use them.</p>
+    <div class="actions">
+      <a class="btn" href="how-it-works.html">How it works <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9h13m-6-6 6 6-6 6"/></svg></a>
+      <a class="outline" href="experiments.html">See results</a>
+    </div>
+  </div>
+  <figure id="loop" aria-label="Illustration of a decision passing between coding sessions">
+    <div class="dial">
+      <canvas width="600" height="600" aria-hidden="true"></canvas>
+      <svg class="phase" preserveAspectRatio="xMidYMid meet" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Developer chat. “Store USD as cents”. $15.00 → 1500.">
+        <path d="M-26-19q0-6 6-6h40q6 0 6 6v26q0 7-6 7H-5l-16 12V14q-5 0-5-6ZM-13-10h26m-26 11h15" transform="translate(300 223)" fill="none" stroke="#ff9b62" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <g text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="300" y="299" font-size="37" font-weight="500" letter-spacing="-1.4" fill="#fafafa">Developer chat</text>
+          <text x="300" y="343" font-size="27" fill="#bbbabd" letter-spacing="-.5">“Store USD as cents”</text>
+          <text x="300" y="389" font-family="Menlo,Consolas,monospace" font-size="30" fill="#ff9b62">$15.00 → 1500</text>
+        </g>
+      </svg>
+      <svg class="phase" preserveAspectRatio="xMidYMid meet" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Team review. Check the code diff. Save the rule in Git." hidden>
+        <path d="M-21-24h29l13 13v34h-42ZM7-23v13h13M-10 5l7 7L11-2" transform="translate(300 223)" fill="none" stroke="#ff9b62" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <g text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="300" y="299" font-size="37" font-weight="500" letter-spacing="-1.4" fill="#fafafa">Team review</text>
+          <text x="300" y="343" font-size="27" fill="#bbbabd" letter-spacing="-.5">Check the code diff</text>
+          <text x="300" y="389" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#ff9b62">Save the rule in Git</text>
+        </g>
+      </svg>
+      <svg class="phase" preserveAspectRatio="xMidYMid meet" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Next session. Use the saved rule. $27.40 → 2740." hidden>
+        <path d="M-26-20h52v40h-52ZM-15-8l9 8-9 8M0 8h13" transform="translate(300 223)" fill="none" stroke="#ff9b62" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <g text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="300" y="299" font-size="37" font-weight="500" letter-spacing="-1.4" fill="#fafafa">Next session</text>
+          <text x="300" y="343" font-size="27" fill="#bbbabd" letter-spacing="-.5">Use the saved rule</text>
+          <text x="300" y="389" font-family="Menlo,Consolas,monospace" font-size="30" fill="#ff9b62">$27.40 → 2740</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="transport">
+      <div role="group" aria-label="Choose a stage to pause the example">
+        <button data-phase="0" aria-pressed="true">Capture</button>
+        <button data-phase="1" aria-pressed="false">Review</button>
+        <button data-phase="2" aria-pressed="false">Reuse</button>
+      </div>
+      <button class="resume" id="motion" aria-label="Resume example animation" disabled>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.4q0-1.3 1.2-.6l9.4 5.5q1 .7 0 1.4l-9.4 5.5Q3 15 3 13.6Z"/></svg>
+      </button>
+    </figcaption>
+    <noscript>The team checks the rule against the code. After review, the next agent can store $27.40 as 2740.</noscript>
+  </figure>
+</section>
+<section id="relay" class="wrap" aria-labelledby="relay-title">
+  <div class="relay-top">
+    <h2 id="relay-title">Who reads the evidence first?</h2>
+    <div class="transport">
+      <div role="group" aria-label="Choose a maintenance strategy">
+        <button data-mode="sweeper" aria-controls="strategy-caption" aria-pressed="true"
+          data-description="A sweeper investigates first. Each of the four core specialists inherits a copy of its session.">Sweeper first</button>
+        <button data-mode="fresh" aria-controls="strategy-caption" aria-pressed="false"
+          data-description="Each specialist starts with a fresh session and reads the same three sources independently.">Fresh specialists</button>
+      </div>
+    </div>
+  </div>
+  <figure>
+    <div class="relay-map" role="img" aria-label="Code, Git diff and developer chat feed the terminology, stack, naming and pitfalls specialists.">
+      <canvas width="1180" height="420" aria-hidden="true"></canvas>
+      <div class="inputs"><span>Code</span><span>Git diff</span><span>Chat</span></div>
+      <div class="outputs"><span>Terms</span><span>Stack</span><span>Naming</span><span>Pitfalls</span></div>
+    </div>
+    <figcaption>
+      <p id="strategy-caption">A sweeper investigates first. Each of the four core specialists inherits a copy of its session.</p>
+      <noscript>In the other strategy, each specialist reads the same evidence independently.</noscript>
+      <a class="text-link" href="how-it-works.html#strategies">Compare strategies <span aria-hidden="true">→</span></a>
+    </figcaption>
+  </figure>
+</section>
+<section class="finding wrap" aria-labelledby="result-title">
+  <div class="finding-copy">
+    <h2 id="result-title">Did the notes help?</h2>
+    <p>On Mealie, 16 of 48 sessions passed every hidden test without notes. With generated notes, 31 of 48 passed.</p>
+  </div>
+  <div class="pass-rates" role="group" aria-label="Sessions passing every hidden test">
+    <div>
+      <span>Without notes</span>
+      <strong>33%</strong>
+      <div class="attempts" data-passed="16" aria-hidden="true"></div>
+    </div>
+    <svg width="42" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h37M29 2l10 10-10 10"/></svg>
+    <div>
+      <span>Generated notes</span>
+      <strong>65%</strong>
+      <div class="attempts" data-passed="31" aria-hidden="true"></div>
+    </div>
+  </div>
+  <a class="text-link" href="experiments.html#outcomes">Explore the study <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="var(--accent)" stroke-width="1.6" aria-hidden="true"><path d="M2 9h13m-6-6 6 6-6 6"/></svg></a>
+</section>
+</main>
+<footer><div class="wrap">
+  <div><b>Boğaziçi University</b><br>Computer Engineering · CMPE 492</div>
+  <div><b>Kerem Haktan Kurt &amp; Barış Öksüz</b><br>Advised by Assoc. Prof. Atay Özgövde</div>
+  <div class="links"><a href="how-it-works.html#setup">Local setup</a>
+  <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/docs">Documentation ↗</a>
+  <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/reports">Research archive ↗</a></div>
+</div></footer>
+</body>
+</html>
