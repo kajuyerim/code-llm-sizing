@@ -1,6 +1,6 @@
 # How Our Knowledge Maintenance System Works
 
-This is the October Actual Budget P3 archive. The [presentation guide](../README.md) also covers the later [first-run demo](../demo/README.md) and [experiments](../../site/experiments.html).
+This is the October Actual Budget P3 archive. The [presentation guide](../README.md) also covers the later [first-run demo](../demo/README.md) and [experiments](https://kajuyerim.github.io/code-llm-sizing/experiments.html).
 
 ## The difference between A and B
 

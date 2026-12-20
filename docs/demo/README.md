@@ -2,7 +2,7 @@
 
 You can prepare this demo and present its recorded result **without Claude authentication or model calls**. A fresh maintenance run is a separate optional step that needs your own provider access. Historical live runs exist at `caf4bdb` and `b20f3f9`; live acceptance of the current revision remains pending. See the [acceptance records](../first-run-acceptance.md) and [credential-free verification](verification.md).
 
-For a short presentation, use the [three-minute guide](../README.md#present-in-three-minutes) and [interactive example](../../site/how-it-works.html#walkthrough).
+For a short presentation, use the [three-minute guide](../README.md#present-in-three-minutes) and [interactive example](https://kajuyerim.github.io/code-llm-sizing/how-it-works.html#walkthrough).
 
 ## What is in this folder
 

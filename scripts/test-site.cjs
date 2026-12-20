@@ -38,7 +38,7 @@ before(async () => {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   base = `http://127.0.0.1:${server.address().port}${prefix}`;
-  browser = await chromium.launch();
+  browser = await chromium.launch({ channel: process.env.SITE_BROWSER });
 });
 
 after(async () => {

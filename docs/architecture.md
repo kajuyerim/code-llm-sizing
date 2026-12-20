@@ -1,6 +1,6 @@
 # Architecture and the A/B boundary
 
-[Presentation guide](README.md) · [Interactive example](../site/how-it-works.html#walkthrough) · [Local console](web-console.md)
+[Presentation guide](README.md) · [Interactive example](https://kajuyerim.github.io/code-llm-sizing/how-it-works.html#walkthrough) · [Local console](web-console.md)
 
 Context Ops starts after development. It reads a separate application and proposes documentation changes in the knowledge repository. The diagram shows a choice of strategy for one run. When comparing A and B, each run has its own frozen inputs, working state and output.
 

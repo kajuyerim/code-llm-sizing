@@ -2,7 +2,7 @@
 
 **Shared memory for coding agents.** Context Ops checks decisions from developer conversations against the code and Git diff. It proposes changes in a separate knowledge repository so teammates can review each note before another agent uses it.
 
-[Present the demo](docs/README.md#present-in-three-minutes) · [What we measured](docs/studies.md) · [Run the console](#run-the-local-console) · [Set up with your agent](#set-up-with-your-agent) · [Architecture](docs/architecture.md)
+[Open the interactive site](https://kajuyerim.github.io/code-llm-sizing/) · [Present the demo](docs/README.md#present-in-three-minutes) · [What we measured](docs/studies.md) · [Run the console](#run-the-local-console) · [Set up with your agent](#set-up-with-your-agent) · [Architecture](docs/architecture.md)
 
 ![An Actual Budget decision travels from a developer conversation through source and diff checks to a proposed note, human review and possible reuse.](docs/assets/flow.svg)
 
@@ -26,7 +26,7 @@ On a fork of Mealie, a task could work and still violate a team rule missing fro
 
 Outdated advice carried a risk. In a separate comparison, **21 of 48** sessions followed a retired rule when its old note remained, versus **0 of 48** with a corrected note and **0 of 48** without a note.
 
-Open [site/experiments.html](site/experiments.html) locally to switch between test success, rule adherence and functionality. The [research guide](docs/README.md#read-the-results) explains the December handoff, sources and limitations. The [reports](reports/README.md) preserve earlier studies.
+Open the [interactive results](https://kajuyerim.github.io/code-llm-sizing/experiments.html) to switch between test success, rule adherence and functionality. The [research guide](docs/README.md#read-the-results) explains the December handoff, sources and limitations. The [reports](reports/README.md) preserve earlier studies.
 
 ## How the system works
 

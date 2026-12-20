@@ -1,10 +1,10 @@
 # Context Ops field guide
 
-[Project overview](../README.md) · [Presentation](../site/index.html) · [How it works](../site/how-it-works.html) · [Results](../site/experiments.html) · [What we measured](studies.md) · [Console](web-console.md) · [Research archive](../reports/README.md)
+[Project overview](../README.md) · [Presentation](https://kajuyerim.github.io/code-llm-sizing/) · [How it works](https://kajuyerim.github.io/code-llm-sizing/how-it-works.html) · [Results](https://kajuyerim.github.io/code-llm-sizing/experiments.html) · [What we measured](studies.md) · [Console](web-console.md) · [Research archive](../reports/README.md)
 
 ## Present in three minutes
 
-Open `site/index.html` from the checkout in a browser. The three pages, charts and animations run from disk. Only the source links need internet access. GitHub's file viewer displays the HTML source. If JavaScript is disabled, the scenes and charts remain readable in order.
+Open the [presentation](https://kajuyerim.github.io/code-llm-sizing/) or launch `site/index.html` from the checkout. The three pages, charts and animations run from disk. Only the source links need internet access. GitHub's file viewer displays the HTML source. If JavaScript is disabled, the scenes and charts remain readable in order.
 
 ![A developer's decision about storing amounts moves through investigation, review and reuse.](assets/flow.svg)
 
@@ -28,12 +28,12 @@ The [October walkthrough](walkthrough/README.md) follows a **different** Actual 
 | Question | Where to look | What to watch for |
 | --- | --- | --- |
 | How much did A and B find? | [Original v2](evaluation.md#experiment-v2-5-november-2026) and [joint reassessment](evaluation.md#maintenance-rerun-and-persona-driven-development-15-november-2026) | A proposal can pass review and still be missing from a final document. The two scoring passes use different judgments. |
-| Did the next session pass? | [Hidden suites](../site/experiments.html#tests) and [individual measures](../site/experiments.html#outcomes) | For rules missing from code, 33% passed with no notes, 65% with 35 generated notes and 81% with a single hand-written rule. Each group had 48 sessions. |
-| Where do rules come from? | [Reviewer requests](../site/experiments.html#reviews) and [team simulation](../site/experiments.html#team) | The Pydantic AI comments came from real reviews. Models classified the requests. The team scenarios were simulated. |
-| Which notes survive growth? | [Rule types](../site/experiments.html#selection) and [retrieval](../site/experiments.html#scale) | At 200 entries, 96% followed the target with task ranking versus 58% in file order. The ranking prototype and baseline ran on different days. |
-| What happens after a change? | [Retired rules](../site/experiments.html#stale) | Direct use of an old rule is a separate outcome from failing the replacement suite. The stale versus absent pass-rate difference was inconclusive. |
+| Did the next session pass? | [Hidden suites](https://kajuyerim.github.io/code-llm-sizing/experiments.html#tests) and [individual measures](https://kajuyerim.github.io/code-llm-sizing/experiments.html#outcomes) | For rules missing from code, 33% passed with no notes, 65% with 35 generated notes and 81% with a single hand-written rule. Each group had 48 sessions. |
+| Where do rules come from? | [Reviewer requests](https://kajuyerim.github.io/code-llm-sizing/experiments.html#reviews) and [team simulation](https://kajuyerim.github.io/code-llm-sizing/experiments.html#team) | The Pydantic AI comments came from real reviews. Models classified the requests. The team scenarios were simulated. |
+| Which notes survive growth? | [Rule types](https://kajuyerim.github.io/code-llm-sizing/experiments.html#selection) and [retrieval](https://kajuyerim.github.io/code-llm-sizing/experiments.html#scale) | At 200 entries, 96% followed the target with task ranking versus 58% in file order. The ranking prototype and baseline ran on different days. |
+| What happens after a change? | [Retired rules](https://kajuyerim.github.io/code-llm-sizing/experiments.html#stale) | Direct use of an old rule is a separate outcome from failing the replacement suite. The stale versus absent pass-rate difference was inconclusive. |
 
-The [study index](../site/experiments.html#catalog) covers the pilot through v11. The [historical evaluation](evaluation.md) and [dated reports](../reports/README.md) cover the earlier work. For v5 through v11, the figures use the team's December 18, 2026 poster handoff (`HANDOFF.md` and `src/data.py`). The handoff supplies aggregate results. The later raw sessions and judgments remain on the experiment machine. These summaries do not certify the current runtime.
+The [study index](https://kajuyerim.github.io/code-llm-sizing/experiments.html#catalog) covers the pilot through v11. The [historical evaluation](evaluation.md) and [dated reports](../reports/README.md) cover the earlier work. For v5 through v11, the figures use the team's December 18, 2026 poster handoff (`HANDOFF.md` and `src/data.py`). The handoff supplies aggregate results. The later raw sessions and judgments remain on the experiment machine. These summaries do not certify the current runtime.
 
 ## Use the system
 
@@ -61,4 +61,4 @@ NODE_PATH="$QA/node_modules" SITE_SCREENSHOTS="$QA/screens" node --test scripts/
 
 The [browser suite](../scripts/test-site.cjs) serves the presentation under `/code-llm-sizing/`. It exercises navigation, touch controls, every step, input validation, chart switches and study details at 320, 390, 768, 844, 1024 and 1440 CSS pixels. It also checks overflow, image loading and runtime errors. Screenshots go outside the repository.
 
-The [Presentation site workflow](../.github/workflows/pages.yml) runs those checks on relevant pull requests or manual runs. Inspect the `site-screenshots` artifact. Publication requires GitHub Pages configured for GitHub Actions, a manual run on `master`, the **Publish** option selected and passing checks. Only `site/` goes into the Pages artifact.
+The [Presentation site workflow](../.github/workflows/pages.yml) runs those checks on relevant pull requests or manual runs. Inspect the `site-screenshots` artifact. Set the Pages source to **GitHub Actions**. To publish, run the workflow on `master` with **Publish** selected or include `[publish site]` in the merge message on `master`. Both routes require passing browser checks. Only `site/` goes into the Pages artifact.
