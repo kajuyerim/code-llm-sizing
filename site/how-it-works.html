@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Follow a $15.00 payment from a developer conversation to a shared rule for the next coding task.">
+<title>Context Ops | How it works</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="32" height="32" alt="">Context Ops</a>
+    <nav aria-label="Main">
+      <a href="how-it-works.html" aria-current="page"><span class="full">How it works</span><span class="short">Demo</span></a>
+      <a href="experiments.html">Results</a>
+      <a class="full" href="how-it-works.html#setup">Get started</a>
+      <a class="repo" href="https://github.com/kajuyerim/code-llm-sizing" aria-label="View on GitHub">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 21v-3.1a4 4 0 0 1 .65-2.7c-3.3-.32-6.7-1.51-6.7-7a5.3 5.3 0 0 1 1.4-3.36A5 5 0 0 1 4.44 1.5c1.3 0 2.95.9 4.04 1.65a15 15 0 0 1 7.04 0c1.2-.85 2.88-1.65 4.04-1.65a5 5 0 0 1 .1 3.34 5.2 5.2 0 0 1 1.4 3.36c0 5.5-3.39 6.66-6.72 7a3.7 3.7 0 0 1 .66 2.65V21M9 18.3c-5.2 1.75-4.7-2.3-7.5-2.9"/></svg>
+        <span class="full">GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section id="walkthrough" class="wrap chapter">
+  <div class="eyebrow">How it works · Actual Budget</div>
+  <h1>Why does $15.00 become <em>1500?</em></h1>
+  <p class="lead">A new agent sees 1500 in the database. Is that fifteen dollars or fifteen hundred? Follow the rule from the original chat to the next coding session.</p>
+  <div class="player" data-player>
+    <div class="timeline">
+      <div class="steps" role="group" aria-label="Choose a step">
+        <button aria-pressed="true" aria-label="1. Chat"><span>01 </span>Chat</button>
+        <button aria-pressed="false" aria-label="2. Code"><span>02 </span>Code</button>
+        <button aria-pressed="false" aria-label="3. Agents"><span>03 </span>Agents</button>
+        <button aria-pressed="false" aria-label="4. Notes"><span>04 </span>Notes</button>
+        <button aria-pressed="false" aria-label="5. Reuse"><span>05 </span>Reuse</button>
+      </div>
+      <button id="timing" aria-label="Pause automatic steps">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+          <path class="resume" d="M3 1 14 8 3 15Z"/>
+          <path class="restart" fill="none" stroke="currentColor" stroke-width="1.6" d="M2 2v5h5M2.2 7a6 6 0 1 1 .7 4"/>
+        </svg>
+      </button>
+    </div>
+    <div class="frames">
+      <article class="scene">
+        <div class="explain">
+          <div class="label">Conversation · simulated developer</div>
+          <h3>The developer explains the rule.</h3>
+          <p>In Actual Budget, every currency uses the same storage scale. Even if a screen hides decimal places, the stored amount stays the same.</p>
+          <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/demo/actual/sessions/de720aee-7716-4ecb-ba17-3a38c00ee07e.jsonl#L31">Read the original message ↗</a>
+        </div>
+        <div class="screen">
+          <span class="screen-title">Message 31 · paraphrased</span>
+          <p>We already store every amount multiplied by 100. Changing the display should leave existing records alone.</p>
+          <div class="mono">$15.00 <b>× 100</b> → 1500</div>
+        </div>
+      </article>
+      <article class="scene">
+        <div class="explain">
+          <div class="label">Code · conversion helper</div>
+          <h3>The test checks both directions.</h3>
+          <p>The developer’s change fixes the multiplier at 100. The USD test checks that typing $15.00 saves 1500 and that reading 1500 displays $15.00 again.</p>
+          <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/demo/actual/actual-demo.patch#L2834-L2845">Read the USD test ↗</a>
+        </div>
+        <div class="screen">
+          <span class="screen-title">util.ts / amountToInteger</span>
+          <code class="minus">− const multiplier = Math.pow(10, decimalPlaces);<br>− return Math.round(amount * multiplier);</code>
+          <code class="plus">+ return Math.round(amount * 100);</code>
+          <div class="mono">$15.00 → <b>1500</b> → $15.00</div>
+          <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/demo/actual/actual-demo.patch#L3665-L3683">Inspect the code change ↗</a>
+        </div>
+      </article>
+      <article class="scene">
+        <div class="explain">
+          <div class="label">Agents · recorded run</div>
+          <h3>Two specialists pick up the rule.</h3>
+          <p>After development, a sweeper reads the source, diff and conversation. Four specialists inherit that work. One defines a stored amount. Another flags the mistake to avoid.</p>
+          <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/first-run-acceptance.md#live-acceptance-record-2-14-november-2026-b20f3f9">See the run record ↗</a>
+        </div>
+        <div class="screen">
+          <span class="screen-title">Strategy A · four forks</span>
+          <div class="tree">
+            <b>Sweeper</b>
+            <span>Terminology <b>→ TERM-001</b></span>
+            <span>Stack</span>
+            <span>Conventions</span>
+            <span>Pitfalls <b>→ PIT-001</b></span>
+          </div>
+        </div>
+      </article>
+      <article class="scene">
+        <div class="explain">
+          <div class="label">Knowledge · recorded patch</div>
+          <h3>One writer proposes the notes.</h3>
+          <p>Context Ops checks that evidence references exist. A writer adds both notes to a separate knowledge branch. A reviewer can trace each one to the code and conversation before merging.</p>
+          <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/demo/actual/result-b20f3f9.patch#L98">Inspect the definition ↗</a>
+        </div>
+        <div class="screen">
+          <span class="screen-title">Patch summary · b20f3f9</span>
+          <div class="fact"><b>+ TERM-001</b> Stored amount<p>Multiply by 100 for every currency.</p></div>
+          <div class="fact"><b>+ PIT-001</b> Display precision<p>Keep the multiplier fixed when formatting changes.</p></div>
+          <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/demo/actual/result-b20f3f9.patch#L40">Inspect the pitfall ↗</a>
+        </div>
+      </article>
+      <article class="scene">
+        <div class="explain">
+          <div class="label">Reuse · illustrative task</div>
+          <h3>What would $27.40 look like?</h3>
+          <p>Imagine the team merges the notes. The next agent can read the rule before building a spending report. Try an amount to see what the database would hold.</p>
+          <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/runtime/README.md#attached-applications-and-the-pre-push-hook">How sessions read the notes ↗</a>
+        </div>
+        <div class="screen">
+          <span class="screen-title">Spending report · local example</span>
+          <label for="usd">Amount in USD</label>
+          <input id="usd" type="text" inputmode="decimal" readonly value="15.00" aria-describedby="amount-hint" autocomplete="off" spellcheck="false">
+          <div class="mono">Stored integer → <output for="usd" id="stored" aria-live="polite">1500</output></div>
+          <small id="amount-hint">Try 27.40 or 27,40. Use up to two decimal places.</small>
+        </div>
+      </article>
+    </div>
+  </div>
+  <p class="note">Steps 1 to 4 reconstruct the November 14, 2026 run with simulated developer conversations. The USD example comes from the conversion tests. The archive contains no human sign-off. Step 5 runs locally without a model. <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/docs/demo">Reproduce the inputs ↗</a></p>
+</section>
+
+<section class="band" id="strategies"><div class="wrap chapter">
+  <div class="eyebrow">Sweeper first vs. fresh specialists · v2</div>
+  <h2>7 more facts in about twice the time</h2>
+  <figure class="comparison" aria-label="Original Sonnet 5.5 strategy comparison">
+    <div class="compare-row compare-key">
+      <span>Strategy</span><span>Required facts found</span><span>Time per push</span><span>Cost per push</span>
+    </div>
+    <div class="compare-row">
+      <h3>Sweeper first</h3>
+      <div class="score">
+        <div class="units" aria-hidden="true" style="--found:17"></div>
+        <strong>17 <small>/ 21</small></strong>
+      </div>
+      <time datetime="PT233S">3m 53s</time><span class="cost">$1.40</span>
+    </div>
+    <div class="compare-row">
+      <h3>Fresh specialists</h3>
+      <div class="score">
+        <div class="units" aria-hidden="true" style="--found:10"></div>
+        <strong>10 <small>/ 21</small></strong>
+      </div>
+      <time datetime="PT115S">1m 55s</time><span class="cost">$1.09</span>
+    </div>
+    <figcaption>Each mark represents one required fact. Lit marks show how many the strategy found. Time and estimated cost are averages per push across three applications.</figcaption>
+  </figure>
+  <details class="method">
+    <summary>How we compared the strategies</summary>
+    <div>
+      <div>
+        <p><strong>Sweeper first.</strong> One agent investigated the code, diff and chat. Each specialist inherited a copy of that session.</p>
+        <p><strong>Fresh specialists.</strong> The same specialists started independently with access to the same evidence and starting notes.</p>
+        <p>We ran each strategy once per application with Sonnet 5.5. The original v2 scores count fully covered facts in accepted proposals. The sweeper strategy fell for one of 19 planted traps. Fresh specialists avoided all 19.</p>
+        <a href="https://github.com/kajuyerim/code-llm-sizing/blob/72c1e1af73bdab694cbd79cf40cdc9d56747b8da/docs/evaluation.md#experiment-v2-5-november-2026">Original scoring table ↗</a>
+      </div>
+      <img class="flow-image" src="assets/stack.svg" alt="Code, conversation and Git diff inform a proposed change to the knowledge repository." width="620" height="500">
+    </div>
+  </details>
+  <a class="text-link" href="experiments.html#tests">Did the notes help the next agent? <span aria-hidden="true">→</span></a>
+</div></section>
+
+<section class="wrap chapter setup" id="setup">
+  <div>
+    <div class="eyebrow">Local setup</div>
+    <h2>Run Context Ops</h2>
+    <p>Use Git and Python 3.11 or later. Clone the knowledge repository beside your application, then launch the local console.</p>
+    <p>Live runs use hosted Claude or Codex inference and selected Claude Code development sessions. The console keeps the proposed changes local for review.</p>
+    <a href="https://github.com/kajuyerim/code-llm-sizing/blob/master/setup.md">Setup guide ↗</a> · <a href="https://github.com/kajuyerim/code-llm-sizing/blob/master/docs/web-console.md">Console guide ↗</a>
+  </div>
+  <div class="screen terminal"><div class="screen-title">Terminal <button id="copy" type="button">Copy</button></div>
+  <pre id="install">git clone https://github.com/kajuyerim/code-llm-sizing.git
+cd code-llm-sizing
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r runtime/requirements-lock.txt
+python -m pip install --no-deps -e runtime
+./start-ui.sh</pre>
+  <span role="status" id="copied"></span></div>
+</section>
+</main>
+<footer><div class="wrap">
+  <div><b>Boğaziçi University</b><br>Computer Engineering · CMPE 492</div>
+  <div><b>Kerem Haktan Kurt &amp; Barış Öksüz</b><br>Advised by Assoc. Prof. Atay Özgövde</div>
+  <div class="links"><a href="how-it-works.html#setup">Local setup</a>
+  <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/docs">Documentation ↗</a>
+  <a href="https://github.com/kajuyerim/code-llm-sizing/tree/master/reports">Research archive ↗</a></div>
+</div></footer>
+</body></html>

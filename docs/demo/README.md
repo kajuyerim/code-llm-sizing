@@ -2,6 +2,8 @@
 
 You can prepare this demo and present its recorded result **without Claude authentication or model calls**. A fresh maintenance run is a separate optional step that needs your own provider access. Historical live runs exist at `caf4bdb` and `b20f3f9`; live acceptance of the current revision remains pending. See the [acceptance records](../first-run-acceptance.md) and [credential-free verification](verification.md).
 
+For a short presentation, use the [three-minute guide](../README.md#present-in-three-minutes) and [interactive example](https://kajuyerim.github.io/code-llm-sizing/how-it-works.html#walkthrough).
+
 ## What is in this folder
 
 | File | What it is |
@@ -24,7 +26,7 @@ Use Python 3.11+, Git, network access for public dependencies, and a new disposa
 mkdir contextops-demo
 cd contextops-demo
 DEMO_ROOT="$PWD"
-git clone --branch feat/team-knowledge-loop https://github.com/kajuyerim/code-llm-sizing.git knowledge
+git clone https://github.com/kajuyerim/code-llm-sizing.git knowledge
 cd knowledge
 IMPLEMENTATION=$(git rev-parse HEAD)
 printf 'Implementation: %s\n' "$IMPLEMENTATION"
@@ -38,7 +40,7 @@ python -m unittest discover -s runtime/tests
 DEMO="$PWD/docs/demo/actual"
 ```
 
-Until this branch is merged, a plain default-branch clone does not select the first-run implementation. After the merge, cloning the default branch is appropriate; still record its exact SHA. Unpushed local commits are not available through a remote clone. Keep the full clone, including runtime and role definitions.
+Record the exact revision you installed so you can distinguish it from the archived acceptance runs. Keep the full clone, including runtime and role definitions.
 
 ### 2. Reconstruct the separate application
 
@@ -133,7 +135,7 @@ PY
 | Historical knowledge | Development evidence to inspect |
 | --- | --- |
 | `STACK-001` / `STACK-002`: use imported `undici.fetch`; avoid mismatching Node's bundled fetch and the project's dispatcher | [Fetch session](actual/sessions/70de19bb-341e-4ca0-a42f-f4262eb59326.jsonl), messages `fe370a12-46b9-470c-8115-39752c432913` and `aeb3ca2c-cd97-49d0-8c21-cb2687b48a96`. The developer rejects global fetch and adding axios/node-fetch. |
-| `TERM-001`: amounts remain stored at x100, including yen | [Currency session](actual/sessions/de720aee-7716-4ecb-ba17-3a38c00ee07e.jsonl), message `d208a293-ba9d-4d21-bb27-8001a9983cc5`. The developer corrects zero-decimal storage and explains existing-data compatibility. |
+| `TERM-001`: amounts remain stored at x100, so $15.00 becomes 1500 | [Currency session](actual/sessions/de720aee-7716-4ecb-ba17-3a38c00ee07e.jsonl), message `d208a293-ba9d-4d21-bb27-8001a9983cc5`. The developer explains existing-data compatibility. The [USD test](actual/actual-demo.patch#L2834-L2845) checks conversion in both directions. |
 
 Check the corresponding source files in the reconstructed application when explaining implemented behavior. Conversation evidence establishes the decision; a recorded proposal alone does not establish that it was written or implemented. Generated knowledge still needs human review.
 

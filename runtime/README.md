@@ -76,11 +76,11 @@ Both `sweep` and `run` print a completion summary with actual changed files, rep
 
 ## Attached applications and the pre-push hook
 
-`attach` writes three untracked files in the application and adds them to `.git/info/exclude`:
+`attach` updates local Git configuration, adds the two application files below to Git’s local exclude list, and installs a pre-push hook by default.
 
 - `CLAUDE.local.md`: a marked block naming the knowledge checkout and telling the agent to read its `index.md` before a task. If the application relies on `AGENTS.md` without a `CLAUDE.md`, the block imports it, because a `CLAUDE.local.md` otherwise stops Claude Code from reading `AGENTS.md`. Existing personal notes are kept; rerunning replaces only the block.
 - `.claude/settings.local.json`: the knowledge checkout in `permissions.additionalDirectories` (read without prompts) and a `SessionStart` hook that runs `contextops refresh --digest`. It fast-forwards the checkout, so new sessions read merged knowledge, and prints a digest with one line per entry (ID, content, scope; evidence left out), which Claude Code adds to the session's context. The digest stays under 9,000 characters, because Claude Code moves longer session-start output into a file. `--no-digest` and `--no-refresh` turn the parts off. Existing settings are kept.
-- `pre-push` hook: unless `--no-hook`. It refuses to replace another hook without `--force`, and refuses when `core.hooksPath` is set; call `python -m contextops hook "$@"` from your hook manager instead.
+- **Pre-push hook.** `--no-hook` skips installation and leaves any existing hook intact. It still writes local settings and configures session startup by default. Installation refuses to replace an unrelated hook without `--force` and stops when `core.hooksPath` is set. Hook managers can invoke `python -m contextops hook "$@"` directly.
 
 The pointer is plain text with an absolute path, not an `@` import, so no external-import approval is needed. It is local to that checkout: Git worktrees need their own `attach`.
 

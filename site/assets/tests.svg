@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 356" role="img" aria-labelledby="title desc">
+<title id="title">Mealie hidden acceptance tests, 48 sessions per condition</title>
+<desc id="desc">No notes 33%, 35 generated notes 65%, one hand-written rule 81%. Each task prompt omitted the rule. One run produced the generated notes.</desc>
+<style>
+  @media (prefers-reduced-motion:no-preference) {
+    .scores rect {transform-origin:30px 0;animation:grow .62s cubic-bezier(.22,.85,.26,1) backwards}
+    .scores rect:nth-child(2) {animation-delay:.08s}
+    .scores rect:nth-child(3) {animation-delay:.16s}
+    @keyframes grow {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+</style>
+<rect width="570" height="356" rx="14" fill="#111114"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#fcfcfd">
+  <g font-family="Menlo,monospace" font-size="19" letter-spacing="1.5" fill="#c6c6ce">
+    <text x="30" y="37">SESSIONS PASSING THE SUITE</text>
+    <text x="538" y="37" text-anchor="end">v10 / v11</text>
+  </g>
+  <path d="M30 55H540" stroke="#414147"/>
+  <g stroke="#44444c" stroke-dasharray="2 5"><path d="M157 66V300M285 66V300M412 66V300M540 66V300"/></g>
+  <g font-size="24" font-weight="500">
+    <text x="30" y="94">No notes</text>
+    <text x="30" y="175">35 generated notes</text>
+    <text x="30" y="256">One hand-written rule</text>
+  </g>
+  <g fill="#2e2e33">
+    <rect x="30" y="108" width="510" height="22" rx="3"/>
+    <rect x="30" y="189" width="510" height="22" rx="3"/>
+    <rect x="30" y="270" width="510" height="22" rx="3"/>
+  </g>
+  <g class="scores">
+    <rect x="30" y="108" width="168.3" height="22" rx="3" fill="#9c9ca5"/>
+    <rect x="30" y="189" width="331.5" height="22" rx="3" fill="#ff884e"/>
+    <rect x="30" y="270" width="413.1" height="22" rx="3" fill="#8cbbff"/>
+  </g>
+  <g font-size="26" font-weight="700" text-anchor="end">
+    <text x="540" y="94">33%</text><text x="540" y="175" fill="#ff884e">65%</text><text x="540" y="256" fill="#8cbbff">81%</text>
+  </g>
+  <text x="30" y="330" fill="#b9b9bf" font-size="21">Mealie · 24 rules · 48 sessions per condition</text>
+</g>
+</svg>

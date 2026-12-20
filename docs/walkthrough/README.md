@@ -1,5 +1,7 @@
 # How Our Knowledge Maintenance System Works
 
+This is the October Actual Budget P3 archive. The [presentation guide](../README.md) also covers the later [first-run demo](../demo/README.md) and [experiments](https://kajuyerim.github.io/code-llm-sizing/experiments.html).
+
 ## The difference between A and B
 
 A runs a sweeper first. Each specialist then forks the completed sweeper session and inherits the investigation, while retaining access to the original evidence. The forks are separate sessions.

@@ -1,0 +1,70 @@
+name: Presentation site
+
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'scripts/test-site.cjs'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Test phone, tablet and desktop layouts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the browser test runner
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.61.1
+          if command -v google-chrome >/dev/null; then
+            echo "SITE_BROWSER=chrome" >> "$GITHUB_ENV"
+          else
+            npx --no-install playwright install --with-deps chromium
+          fi
+      - name: Test the site under its project path
+        env:
+          SITE_SCREENSHOTS: ${{ runner.temp }}/site-screens
+        run: node --test scripts/test-site.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-screenshots
+          path: ${{ runner.temp }}/site-screens
+          retention-days: 7
+
+  live:
+    name: Verify the published presentation
+    if: github.repository == 'kajuyerim/code-llm-sizing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          persist-credentials: false
+      - name: Compare the public pages and assets with the release branch
+        run: |
+          version=$(git rev-parse HEAD)
+          for file in *.html assets/*; do
+            path=$file
+            if [[ "$file" == index.html ]]; then path=""; fi
+            for attempt in {1..8}; do
+              if curl -fsSL --max-time 15 "https://kajuyerim.github.io/code-llm-sizing/${path}?v=${version}" -o "$RUNNER_TEMP/published" &&
+                cmp -s "$file" "$RUNNER_TEMP/published"; then
+                echo "Verified $file"
+                break
+              fi
+              if [[ "$attempt" == 8 ]]; then echo "Could not verify $file"; exit 1; fi
+              sleep 5
+            done
+          done

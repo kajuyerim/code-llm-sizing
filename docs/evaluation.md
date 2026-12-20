@@ -1,5 +1,7 @@
 # Historical local evaluation
 
+This archive covers the pilot through v4. The [research guide](README.md#read-the-results) and [visual study index](https://kajuyerim.github.io/code-llm-sizing/experiments.html#catalog) extend the record through v11.
+
 The 16 November report audit checked expected criterion IDs against all 533 development judge files for 367 evaluated sessions. Nine files omit 61 judgments: three feature-sequence files omit 20 and six persona files omit 41. Three additional team-learning sessions are separate. Original judgments are preserved. This verifies coverage and arithmetic, not the correctness of every model verdict. Rates below describe judged applicable checks; missing checks are explicitly unjudged, while recorded inapplicable checks remain excluded. Missing-judgment sensitivity bounds treat every omitted check as failing or passing in turn. They are not confidence intervals or rescored results. The team-rule and ready-made downstream studies have complete expected-ID coverage.
 
 ## Team decisions across repositories (15 November 2026)
