@@ -46,7 +46,7 @@ Review checks every evidence locator. A locator that does not resolve is dropped
 
 Use `scope: team` for a shared repository or `scope: repository` for one application. The first run can be manual. The [local console](web-console.md) lets a reviewer follow a finding back to its source and inspect the resulting file diff.
 
-An optional [attachment](../runtime/README.md#attached-applications-and-the-pre-push-hook) gives Claude Code sessions a knowledge pointer and a session-start refresh. The pre-push adapter can start background maintenance with the pushed range and recent sessions. Use `--no-hook` for read-only integration.
+An optional [attachment](../runtime/README.md#attached-applications-and-the-pre-push-hook) gives Claude Code sessions a knowledge pointer and a session-start refresh. The pre-push adapter can start background maintenance with the pushed range and recent sessions. The `--no-hook` option skips installation of the pre-push adapter. It leaves existing hooks in place and still configures local access and session startup by default.
 
 Browser sweeps retain output locally. The default configuration also keeps CLI results local. With explicit `open_pr: true`, a supported remote can receive a review request. A human decides what to merge. A separate [application check proposal](application-checks.md) can turn a supported decision into a candidate lint or test patch for explicit review.
 

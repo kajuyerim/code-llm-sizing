@@ -212,6 +212,12 @@ for (const [width, height, mobile] of viewports) {
       assert.equal(await page.locator(hash).count(), 1, 'Missing or duplicate anchor ' + hash);
     }
     assert.deepEqual(await page.locator('#hidden .bar b').allTextContents(), ['33%', '65%', '81%', '62%', '92%']);
+    const at80 = page.locator('#n80 .bar');
+    for (const [name, percent] of [['File-order digest', '73%'], ['Claude auto-memory', '100%']]) {
+      const row = at80.filter({ hasText: name });
+      assert.equal(await row.locator('b').textContent(), percent);
+      assert.equal(await row.locator('.rail div').evaluate(bar => bar.style.width), percent);
+    }
     const switches = await page.locator('[data-switch]').all();
     assert.equal(switches.length, 3);
     for (const group of switches) {

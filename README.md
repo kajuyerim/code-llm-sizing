@@ -1,8 +1,10 @@
 # Context Ops
 
+**Live website** · [kajuyerim.github.io/code-llm-sizing/](https://kajuyerim.github.io/code-llm-sizing/)
+
 **Shared memory for coding agents.** Context Ops checks decisions from developer conversations against the code and Git diff. It proposes changes in a separate knowledge repository so teammates can review each note before another agent uses it.
 
-[Open the interactive site](https://kajuyerim.github.io/code-llm-sizing/) · [Present the demo](docs/README.md#present-in-three-minutes) · [What we measured](docs/studies.md) · [Run the console](#run-the-local-console) · [Set up with your agent](#set-up-with-your-agent) · [Architecture](docs/architecture.md)
+[Present the demo](docs/README.md#present-in-three-minutes) · [What we measured](docs/studies.md) · [Run the console](#run-the-local-console) · [Set up with your agent](#set-up-with-your-agent) · [Architecture](docs/architecture.md)
 
 ![An Actual Budget decision travels from a developer conversation through source and diff checks to a proposed note, human review and possible reuse.](docs/assets/flow.svg)
 
@@ -73,7 +75,7 @@ For a live run, ask the agent to execute the reviewed command and show the actua
 
 The default `scope: team` serves multiple applications. Choose `scope: repository` for one. Keep application-specific observations separate from team policy. Check the current source before retiring a fact.
 
-Optionally [attach an application](setup.md#8-use-it-day-to-day-attach-your-application) so new Claude Code sessions refresh the knowledge and a local pre-push hook starts maintenance in the background. Use `--no-hook` for read-only integration. Hosted hook behavior still needs production verification. With explicit publication enabled, supported remotes can receive a review request. Merging remains a human decision.
+Optionally [attach an application](setup.md#8-use-it-day-to-day-attach-your-application) so new Claude Code sessions refresh the knowledge and a local pre-push hook starts maintenance in the background. Use `--no-hook` to skip installing the pre-push hook. Local settings and session startup still change by default. Existing pre-push hooks stay in place. Hosted hook behavior still needs production verification. With explicit publication enabled, supported remotes can receive a review request. Merging remains a human decision.
 
 ## Repository layout
 

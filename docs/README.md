@@ -65,13 +65,18 @@ The [Presentation site workflow](../.github/workflows/pages.yml) runs on relevan
 
 ## Publish the presentation
 
-GitHub Pages serves the [presentation](https://kajuyerim.github.io/code-llm-sizing/) from the root of `gh-pages`. The editable source lives in `site/` on `master`. After reviewing the site and its browser checks, publish the approved revision from a clean checkout. The following commands create a release commit containing only the site tree. The push fails if another release has landed meanwhile.
+GitHub Pages serves the [presentation](https://kajuyerim.github.io/code-llm-sizing/) from the root of `gh-pages`. The editable source lives in `site/` on `master`. Review the site and its browser checks, then set `REVIEWED_SHA` to the full commit ID you approved. Run the following commands from a clean checkout. They publish only the site tree at that revision and refuse a non-fast-forward push.
 
 ```sh
-git fetch origin master gh-pages
-source_commit=$(git rev-parse origin/master)
-release=$(git commit-tree "$source_commit:site" -p origin/gh-pages -m "Publish Context Ops from $source_commit")
-git push origin "$release:refs/heads/gh-pages"
+(
+  set -eu
+  git fetch origin master gh-pages
+  source_commit=$(git rev-parse --verify "${REVIEWED_SHA:?Set REVIEWED_SHA to the approved full commit ID}^{commit}")
+  test "$REVIEWED_SHA" = "$source_commit"
+  git merge-base --is-ancestor "$source_commit" origin/master
+  release=$(git commit-tree "$source_commit:site" -p origin/gh-pages -m "Publish Context Ops from $source_commit")
+  git push origin "$release:refs/heads/gh-pages"
+)
 ```
 
 Wait for **pages build and deployment** to finish, then run **Presentation site** on `master` to verify the live files.

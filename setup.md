@@ -168,7 +168,9 @@ From then on:
 2. **Maintenance.** `git push` in the application starts a background run on the pushed commits and the sessions active since the last run.
 3. **Review.** With `open_pr: true`, the run pushes its result branch and opens a pull request (GitHub, through `gh`) or merge request (GitLab, through `glab` or push options). A teammate reviews and merges it; the next session reads the merged knowledge.
 
-`attach` changes only untracked files that it excludes from Git (`CLAUDE.local.md`, `.claude/settings.local.json`, and the pre-push hook); see the [runtime guide](runtime/README.md#attached-applications-and-the-pre-push-hook) for details, worktrees, and hook managers. Use `--no-hook` for read-only use, and keep the knowledge checkout clean: local edits there skip push-triggered runs.
+`attach` writes a local knowledge pointer and Claude Code settings, updates local Git configuration and excludes the two application files from tracking. By default it also configures a session-start refresh and installs a pre-push hook.
+
+Use `--no-hook` to skip installing the pre-push hook. This leaves an existing pre-push hook intact. Local configuration and session startup still apply. Keep the knowledge checkout clean because local edits there cause push-triggered runs to skip maintenance. See the [runtime guide](runtime/README.md#attached-applications-and-the-pre-push-hook) for worktrees and hook managers.
 
 ## Optional B from the same baseline
 
