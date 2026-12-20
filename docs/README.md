@@ -61,4 +61,17 @@ NODE_PATH="$QA/node_modules" SITE_SCREENSHOTS="$QA/screens" node --test scripts/
 
 The [browser suite](../scripts/test-site.cjs) serves the presentation under `/code-llm-sizing/`. It exercises navigation, touch controls, every step, input validation, chart switches and study details at 320, 390, 768, 844, 1024 and 1440 CSS pixels. It also checks overflow, image loading and runtime errors. Screenshots go outside the repository.
 
-The [Presentation site workflow](../.github/workflows/pages.yml) runs those checks on relevant pull requests or manual runs. Inspect the `site-screenshots` artifact. Set the Pages source to **GitHub Actions**. To publish, run the workflow on `master` with **Publish** selected or include `[publish site]` in the merge message on `master`. Both routes require passing browser checks. Only `site/` goes into the Pages artifact.
+The [Presentation site workflow](../.github/workflows/pages.yml) runs on relevant pull requests and manual runs. Its browser job tests the proposed changes and saves the `site-screenshots` artifact. A separate job compares the live pages and assets with the published `gh-pages` branch.
+
+## Publish the presentation
+
+GitHub Pages serves the [presentation](https://kajuyerim.github.io/code-llm-sizing/) from the root of `gh-pages`. The editable source lives in `site/` on `master`. After reviewing the site and its browser checks, publish the approved revision from a clean checkout. The following commands create a release commit containing only the site tree. The push fails if another release has landed meanwhile.
+
+```sh
+git fetch origin master gh-pages
+source_commit=$(git rev-parse origin/master)
+release=$(git commit-tree "$source_commit:site" -p origin/gh-pages -m "Publish Context Ops from $source_commit")
+git push origin "$release:refs/heads/gh-pages"
+```
+
+Wait for **pages build and deployment** to finish, then run **Presentation site** on `master` to verify the live files.

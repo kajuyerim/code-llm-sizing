@@ -1,23 +1,12 @@
 name: Presentation site
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - 'site/**'
-      - '.github/workflows/pages.yml'
   pull_request:
     paths:
       - 'site/**'
       - 'scripts/test-site.cjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish the tested site from master to GitHub Pages
-        type: boolean
-        required: true
-        default: false
 
 permissions:
   contents: read
@@ -25,7 +14,6 @@ permissions:
 jobs:
   preview:
     name: Test phone, tablet and desktop layouts
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[publish site]')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -54,43 +42,24 @@ jobs:
           path: ${{ runner.temp }}/site-screens
           retention-days: 7
 
-  publish:
-    if: >-
-      github.ref == 'refs/heads/master' &&
-      ((github.event_name == 'workflow_dispatch' && inputs.publish) ||
-       (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish site]')))
-    needs: preview
+  live:
+    name: Verify the published presentation
+    if: github.repository == 'kajuyerim/code-llm-sizing'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: gh-pages
           persist-credentials: false
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: ./site
-      - name: Publish to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Verify the public pages and assets
-        env:
-          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+      - name: Compare the public pages and assets with the release branch
         run: |
-          for file in site/*.html site/assets/*; do
-            path=${file#site/}
-            if [[ "$path" == index.html ]]; then path=""; fi
+          version=$(git rev-parse HEAD)
+          for file in *.html assets/*; do
+            path=$file
+            if [[ "$file" == index.html ]]; then path=""; fi
             for attempt in {1..8}; do
-              if curl -fsSL --max-time 20 "${SITE_URL%/}/${path}?v=${GITHUB_SHA}" -o "$RUNNER_TEMP/published" &&
+              if curl -fsSL --max-time 15 "https://kajuyerim.github.io/code-llm-sizing/${path}?v=${version}" -o "$RUNNER_TEMP/published" &&
                 cmp -s "$file" "$RUNNER_TEMP/published"; then
                 echo "Verified $file"
                 break
